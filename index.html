@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Koty 🖤</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      /* الخلفية بقت تدرج أحمر شيك جداً */
+      background: linear-gradient(135deg, #ff3333, #8b0000);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    /* زرار كليك هير الأصلي اللطيف */
+    .btn{
+      padding:20px 40px;
+      border:none;
+      border-radius:50px;
+      background:white;
+      color:#8b0000; /* خليت لون النص أحمر غامق عشان يتماشى مع الخلفية */
+      font-size:28px;
+      cursor:pointer;
+      box-shadow:0 0 20px rgba(255,255,255,0.7);
+      transition:0.3s;
+      z-index:40;
+    }
+
+    .btn:hover{
+      transform:scale(1.1);
+    }
+
+    /* القلوب السوداء اللي بتطير في الباك جراوند */
+    .heart{
+      position:absolute;
+      color: #000000;
+      animation: floatUp 7s linear infinite;
+      opacity:0.65;
+      bottom: -50px;
+      z-index: 5;
+    }
+
+    @keyframes floatUp{
+      0%{
+        transform:translateY(0) scale(0);
+        opacity: 0;
+      }
+      10%{
+        opacity: 0.65;
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+
+    /* الرسالة الجميلة المنورة */
+    .message{
+      position:absolute;
+      text-align:center;
+      color:white;
+      font-size:32px;
+      font-weight: bold;
+      width:85%;
+      display:none; 
+      z-index:30;
+      line-height:1.8;
+      animation: neonBlink 1.5s ease-in-out infinite alternate;
+    }
+
+    /* أنيميشن الإنارة والوميض للكلام (متناسق مع الأحمر) */
+    @keyframes neonBlink {
+      0% {
+        text-shadow: 0 0 4px #fff, 0 0 10px #fff, 0 0 15px #ff3333;
+        opacity: 0.5;
+      }
+      100% {
+        text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff3333, 0 0 40px #8b0000;
+        opacity: 1;
+      }
+    }
+
+    /* تأثير الحيتان الكتيرة */
+    .whale {
+      position: absolute;
+      z-index: 1;
+      user-select: none;
+      display: none; 
+    }
+
+    /* أحجام وسرعات الحيتان الثلاثة */
+    .w1 {
+      bottom: 12%;
+      font-size: 85px;
+      animation: swimAround 12s linear infinite;
+    }
+
+    .w2 {
+      bottom: 25%;
+      font-size: 65px;
+      animation: swimAround 16s linear infinite;
+      animation-delay: 2s;
+    }
+
+    .w3 {
+      bottom: 8%;
+      font-size: 50px;
+      animation: swimAround 20s linear infinite;
+      animation-delay: 4s;
+    }
+
+    @keyframes swimAround {
+      0% { left: -200px; transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+      100% { left: 110%; transform: translateY(0); }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- الحيتان الإيموجي -->
+  <div class="whale w1">🐋</div>
+  <div class="whale w2">🐋</div>
+  <div class="whale w3">🐋</div>
+
+  <!-- الزرار -->
+  <button class="btn" onclick="startEverything()">
+    Click Here
+  </button>
+
+  <!-- الرسالة المنورة -->
+  <div class="message" id="msg">
+    Thanks ya koty for always being there for me,<br>
+    I’m grateful for every time you stood by me,<br>
+    love u sm 🖤
+  </div>
+
+  <script>
+    function startEverything(){
+      document.querySelector(".btn").style.display = "none";
+      document.getElementById("msg").style.display = "block";
+      
+      let whales = document.querySelectorAll(".whale");
+      whales.forEach(w => w.style.display = "block");
+
+      for(let i=0; i<25; i++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "🖤"; 
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 5) * 1 + "s";
+        heart.style.animationDelay = (Math.random() * 5) + "s";
+        document.body.appendChild(heart);
+      }
+    }
+  </script>
+
+</body>
+</html>
